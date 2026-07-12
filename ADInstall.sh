@@ -157,11 +157,13 @@ echo -e "\nAvvio S4DFarm..."
 cd "$SCRIPT_DIR/S4DFarm"
 sudo docker compose up --build -d
 
+cd "$SCRIPT_DIR/tulip-auth"
+sudo docker compose restart nginx
 
 echo -e "\n======================================================="
 echo -e "=== Configurazione completata con successo! ==="
 echo -e "======================================================="
-echo "Tulip       : http://$VM_IP:3001"
+echo "Tulip       : http://$VM_IP:9534"
 echo "S4DFarm     : http://$VM_IP:5137"
 echo "FiRegex   : https://$VM_IP:4444"
 echo "Utente web  : $USERNAME"
